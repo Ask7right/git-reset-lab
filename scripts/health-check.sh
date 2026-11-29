@@ -1,9 +1,10 @@
 #!/bin/bash
 
-echo "Checking server health..."
+echo "Checking server connectivity..."
 
 if ping -c 1 8.8.8.8 > /dev/null 2>&1; then
-	echo "Server connectivity: HEALTHY"
+	echo "[OK] Connectivity to 8.8.8.8 successful."
 else
-	echo "Server connectivity: UNHEALTHY"
+	echo "[ERROR] Unable to reach 8.8.8.8."
+	echo "Possible causes: network failure, firewall restrictions, or destination unavailable"
 fi
